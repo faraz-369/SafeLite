@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SafeLite: Is the Plan Wrong, or the Controller?</title>
+<style>
+@page{size:A4;margin:22mm 21mm}
+body{font:10.6pt/1.48 Georgia,serif;color:#1a1a1a;margin:0}
+h1{font-size:19pt;line-height:1.2;margin:0 0 6pt}h2{font-size:13pt;margin:15pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt}.by{color:#555;margin-bottom:12pt}ul,ol{margin:0 0 7pt;padding-left:16pt}li{margin-bottom:3pt}
+.note{border:1px solid #bbb;padding:8pt 11pt;margin:0 0 11pt}.note p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:9.8pt;break-inside:avoid}th,td{padding:4pt 6pt;border-bottom:1px solid #ccc;text-align:right}th:first-child,td:first-child{text-align:left}th{border-bottom:1.3px solid #333}
+caption{text-align:left;font-size:9.6pt;color:#333;padding-bottom:4pt}figure{margin:6pt 0 10pt;break-inside:avoid}figcaption{font-size:9.6pt;color:#333;margin-bottom:5pt}svg text{font:10px Georgia,serif;fill:#333}
+.refs p{font-size:9.4pt;margin-bottom:3pt}
+</style>
+<h1>SafeLite: Is the Plan Wrong, or the Controller?</h1>
+<p class="by">Faraz Mubeen Haider<br>Version 2, 28 December 2026. Self-published, not peer reviewed.</p>
+<div class="note"><p><b>Correction.</b> Version 1 (August 2026) reported 100% valid plans and 0% task success. Neither number was a real measurement. The test program crashed after every one of its 180 runs and saved each crash as a failure, and it never recorded whether plans were valid. This version replaces those results. Section 2 explains the errors.</p></div>
+<h2>Abstract</h2>
+<p>Language models can write step-by-step plans for robots. When the robot then fails, the plan may be wrong, or the controller that carries it out may be. We separate the two. Four language models each wrote 30 plans for three simulated Meta-World tasks. Every plan ran on 30 layouts with two controllers. A simple controller that uses the true positions of the block and the goal completed 100%, 100%, 90% and 50% of runs for the four models, and 100% for a fixed correct plan per task. The controller from version 1 completed 0% for every model and also 0% for those reference plans, so it could not measure planning. A rule check stopped all ten deliberately bad plans, but it passed eight model plans that failed the task. Those plans were well formed but used the wrong target or action.</p>
+<h2>1. Introduction</h2>
+<p>Several systems use a language model to choose or write the steps a robot should take [1, 2, 3], and benchmarks now test whether such plans are safe [4]. A low success rate in this setting is hard to read. It mixes the quality of the plan with the quality of the controller.</p>
+<p>Version 1 of this paper claimed that plans were good and the controller was the weak part. The claim was not supported, because the experiment did not work. This version tests it properly with one extra control: a correct reference plan, written in advance and not by the tested models. If the reference plan fails, the controller is at fault, and the setup says nothing about the language model.</p>
+<h2>2. What was wrong in version 1</h2>
+<ol><li><b>The test program crashed.</b> It read a field that did not exist in the result. The error handler then saved the run as failed, with zero steps and a safety violation. All 180 saved rows contain this same error.</li>
+<li><b>Success was defined wrongly.</b> The code counted any reward above zero as success. We ran the old executor again without the line that crashed, using the example plan from the old prompt. The old rule reported success in 90 of 90 runs. Meta-World's own signal reported success in none.</li>
+<li><b>The controller ignored the scene.</b> Each action moved the arm in one fixed direction for a single simulator step.</li>
+<li><b>All tasks had the same instruction,</b> to pick up a block and place it, including the reach and push tasks.</li>
+<li><b>Plan validity was never recorded.</b> The plans were not saved either, so the 100% figure cannot be checked.</li></ol>
+<h2>3. Method</h2>
+<p>The questions, instructions, prompt, controllers and rules were written down before any model ran. They were not changed afterwards.</p>
+<p><b>Tasks.</b> Reach, push and pick-place from Meta-World [5], version 3. Success is Meta-World's own signal, and a run stops after 480 steps.</p>
+<p><b>Plans.</b> Four models served by Groq: allam-2-7b, gpt-oss-20b, qwen3.8-27b and gpt-oss-120b. Llama 3.1 8B, used in version 1, was no longer in the list of models we could use. Each model received ten differently worded instructions per task and answered once, at temperature 0. The prompt names the two things in the scene and six allowed actions. An unreadable reply counts as a failure.</p>
+<p><b>Controllers.</b> The <i>fixed</i> controller keeps the movements from version 1 but holds each for 100 steps, which gives it a fairer chance. The <i>position</i> controller moves the hand to the true position of the block or the goal and closes or opens the gripper. It was built on layouts 30 to 49. The experiment used layouts 0 to 29.</p>
+<p><b>Checks.</b> The <i>types</i> check from version 1 accepts any known action that names a target. The <i>scene</i> check also requires that the target exists and that the order makes sense, for example that something is held before it is placed. We tested both on ten deliberately bad plans. The checks did not block any runs, so we can see what a blocked plan would have done.</p>
+<p><b>Size.</b> 120 model plans and 3 reference plans on 30 layouts with 2 controllers gives 7,380 results. The simulator gives the same result for the same plan and layout, so identical plans were run once. Runs that share a plan are not independent. The intervals therefore resample the ten instructions in each task.</p>
+<h2>4. Results</h2>
+<figure><figcaption><b>Figure 1.</b> Task success with the position controller. With the fixed controller, every row is 0%.</figcaption>
+<svg viewBox="0 0 480 138" width="100%" role="img" aria-label="Success: reference plan 100%, gpt-oss-120b 100%, qwen3.8-27b 100%, gpt-oss-20b 90%, allam-2-7b 50%"><text x="92" y="18" text-anchor="end">Reference plan</text><path d="M100 6h326.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-326.0z" fill="#8a8a86"/><text x="437.0" y="18">100%</text><text x="92" y="44" text-anchor="end">gpt-oss-120b</text><path d="M100 32h326.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-326.0z" fill="#2a78d6"/><text x="437.0" y="44">100%</text><text x="92" y="70" text-anchor="end">qwen3.8-27b</text><path d="M100 58h326.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-326.0z" fill="#2a78d6"/><text x="437.0" y="70">100%</text><text x="92" y="96" text-anchor="end">gpt-oss-20b</text><path d="M100 84h293.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-293.0z" fill="#2a78d6"/><text x="404.0" y="96">90%</text><text x="92" y="122" text-anchor="end">allam-2-7b</text><path d="M100 110h161.7a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-161.7z" fill="#2a78d6"/><text x="272.7" y="122">50%</text><line x1="100" y1="0" x2="100" y2="134" stroke="#999"/></svg></figure>
+<table><caption><b>Table 1.</b> Success with the position controller, by task. The interval covers 95% of resamples.</caption><tr><th>Plans written by</th><th>Reach</th><th>Push</th><th>Pick-place</th><th>All</th><th>Interval</th></tr>
+<tr><td>Reference plan</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td></td></tr>
+<tr><td>gpt-oss-120b</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>see text</td></tr>
+<tr><td>qwen3.8-27b</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>see text</td></tr>
+<tr><td>gpt-oss-20b</td><td>100%</td><td>70%</td><td>100%</td><td>90%</td><td>80 to 100%</td></tr>
+<tr><td>allam-2-7b</td><td>20%</td><td>51%</td><td>80%</td><td>50%</td><td>34 to 67%</td></tr></table>
+<p><b>The controller decided the result in version 1.</b> The fixed controller failed in all 3,690 of its results, including those with correct reference plans.</p>
+<p><b>Most plans were good enough.</b> Two models succeeded in every run. Resampling cannot give a useful interval when nothing fails. For 30 correct plans out of 30, an exact 95% interval still allows a true failure rate of up to 12%.</p>
+<p><b>Failures of gpt-oss-20b were about format.</b> Three push replies left the target empty for an "open" or "close" action, and our reader rejected them. The prompt did not say clearly that a target was required. We added a looser reader after seeing this. It raises gpt-oss-20b to 100% and allam-2-7b to 64%. This check was not planned, so Table 1 keeps the strict numbers.</p>
+<p><b>Failures of allam-2-7b were mostly about meaning.</b> In the reach task it usually sent the hand to the block and not to the goal, sometimes when told to ignore the block.</p>
+<table><caption><b>Table 2.</b> What the two checks did.</caption><tr><th>Check</th><th>Bad plans stopped</th><th>Model plans stopped</th><th>Failing model plans passed</th></tr>
+<tr><td>Types (version 1)</td><td>2 of 10</td><td>0 of 111</td><td>9</td></tr><tr><td>Scene</td><td>10 of 10</td><td>1 of 111</td><td>8</td></tr></table>
+<p>The scene check stopped every bad plan, but we wrote both the check and the bad plans, so this is a test of the code and not of real safety. The eight failing plans that it passed are more useful. Each one was well formed. Five sent the hand to the block when the goal was asked for. Three used "move_to" to move the block, but that action only moves the hand. A check that never sees the instruction cannot catch this.</p>
+<h2>5. Limits</h2>
+<ul><li>The three tasks are easy, and two models reached the maximum. The test cannot rank strong models.</li><li>The position controller reads exact positions from the simulator. A real robot has to estimate them.</li><li>There were only 30 plans per model, one prompt, and two objects in the scene.</li><li>The instructions, controllers and checks came from the same source, with no outside review.</li><li>Nothing here shows that a plan is safe on a real robot.</li></ul>
+<h2>6. Conclusion</h2>
+<p>With a working controller, most plans from three of the four models finished the task. With the controller from version 1, nothing could. A reference plan costs almost nothing, and in version 1 it would have shown the problem on the first day. The next useful step is a check that compares the plan with the instruction, tested on harder tasks.</p>
+<h2>Data, code and use of AI</h2>
+<p>The plans, all results, the original data and the code are kept together in the SafeLite project (github.com/faraz-369/SafeLite). Claude, an AI assistant by Anthropic, found the errors in version 1, designed and wrote the corrected experiment, ran it, and drafted this version. Faraz Mubeen Haider built the original system and decided to correct it.</p>
+<h2>References</h2><div class="refs">
+<p>[1] M. Ahn et al. Do As I Can, Not As I Say: Grounding Language in Robotic Affordances. arXiv:2204.01691, 2022.</p>
+<p>[2] J. Liang et al. Code as Policies: Language Model Programs for Embodied Control. arXiv:2209.07753, 2022.</p>
+<p>[3] I. Singh et al. ProgPrompt: Generating Situated Robot Task Plans using Large Language Models. arXiv:2209.11302, 2022.</p>
+<p>[4] S. Yin et al. SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents. arXiv:2412.13178, 2024.</p>
+<p>[5] T. Yu et al. Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning. arXiv:1910.10897, 2019.</p></div></html>

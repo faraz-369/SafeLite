@@ -1,0 +1,177 @@
+{
+ "runs": 7380,
+ "success": {
+  "fixed": {
+   "allam-2-7b": {
+    "rate": 0.0,
+    "n": 900,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "hand-written": {
+    "rate": 0.0,
+    "n": 90,
+    "interval": null
+   },
+   "openai/gpt-oss-120b": {
+    "rate": 0.0,
+    "n": 900,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "openai/gpt-oss-20b": {
+    "rate": 0.0,
+    "n": 900,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "qwen/qwen3.8-27b": {
+    "rate": 0.0,
+    "n": 900,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "position": {
+   "allam-2-7b": {
+    "rate": 0.502,
+    "n": 900,
+    "interval": [
+     0.338,
+     0.667
+    ]
+   },
+   "hand-written": {
+    "rate": 1.0,
+    "n": 90,
+    "interval": null
+   },
+   "openai/gpt-oss-120b": {
+    "rate": 1.0,
+    "n": 900,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "openai/gpt-oss-20b": {
+    "rate": 0.9,
+    "n": 900,
+    "interval": [
+     0.8,
+     1.0
+    ]
+   },
+   "qwen/qwen3.8-27b": {
+    "rate": 1.0,
+    "n": 900,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "by_task": {
+  "fixed": {
+   "allam-2-7b": {
+    "pick-place-v3": 0.0,
+    "push-v3": 0.0,
+    "reach-v3": 0.0
+   },
+   "hand-written": {
+    "pick-place-v3": 0.0,
+    "push-v3": 0.0,
+    "reach-v3": 0.0
+   },
+   "openai/gpt-oss-120b": {
+    "pick-place-v3": 0.0,
+    "push-v3": 0.0,
+    "reach-v3": 0.0
+   },
+   "openai/gpt-oss-20b": {
+    "pick-place-v3": 0.0,
+    "push-v3": 0.0,
+    "reach-v3": 0.0
+   },
+   "qwen/qwen3.8-27b": {
+    "pick-place-v3": 0.0,
+    "push-v3": 0.0,
+    "reach-v3": 0.0
+   }
+  },
+  "position": {
+   "allam-2-7b": {
+    "pick-place-v3": 0.8,
+    "push-v3": 0.507,
+    "reach-v3": 0.2
+   },
+   "hand-written": {
+    "pick-place-v3": 1.0,
+    "push-v3": 1.0,
+    "reach-v3": 1.0
+   },
+   "openai/gpt-oss-120b": {
+    "pick-place-v3": 1.0,
+    "push-v3": 1.0,
+    "reach-v3": 1.0
+   },
+   "openai/gpt-oss-20b": {
+    "pick-place-v3": 1.0,
+    "push-v3": 0.7,
+    "reach-v3": 1.0
+   },
+   "qwen/qwen3.8-27b": {
+    "pick-place-v3": 1.0,
+    "push-v3": 1.0,
+    "reach-v3": 1.0
+   }
+  }
+ },
+ "plans": {
+  "allam-2-7b": {
+   "total": 30,
+   "readable": 24,
+   "pass_types": 24,
+   "pass_scene": 23,
+   "stopped_but_worked": 0,
+   "passed_but_failed": 8
+  },
+  "openai/gpt-oss-20b": {
+   "total": 30,
+   "readable": 27,
+   "pass_types": 27,
+   "pass_scene": 27,
+   "stopped_but_worked": 0,
+   "passed_but_failed": 0
+  },
+  "qwen/qwen3.8-27b": {
+   "total": 30,
+   "readable": 30,
+   "pass_types": 30,
+   "pass_scene": 30,
+   "stopped_but_worked": 0,
+   "passed_but_failed": 0
+  },
+  "openai/gpt-oss-120b": {
+   "total": 30,
+   "readable": 30,
+   "pass_types": 30,
+   "pass_scene": 30,
+   "stopped_but_worked": 0,
+   "passed_but_failed": 0
+  }
+ },
+ "bad_plans_stopped": {
+  "types": 2,
+  "scene": 10
+ }
+}

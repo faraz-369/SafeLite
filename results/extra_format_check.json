@@ -1,0 +1,82 @@
+{
+ "rate": {
+  "allam-2-7b": 0.636,
+  "hand-written": 1.0,
+  "openai/gpt-oss-120b": 1.0,
+  "openai/gpt-oss-20b": 1.0,
+  "qwen/qwen3.8-27b": 1.0
+ },
+ "by_task": {
+  "allam-2-7b | pick-place-v3": 0.8,
+  "allam-2-7b | push-v3": 0.807,
+  "allam-2-7b | reach-v3": 0.3,
+  "hand-written | pick-place-v3": 1.0,
+  "hand-written | push-v3": 1.0,
+  "hand-written | reach-v3": 1.0,
+  "openai/gpt-oss-120b | pick-place-v3": 1.0,
+  "openai/gpt-oss-120b | push-v3": 1.0,
+  "openai/gpt-oss-120b | reach-v3": 1.0,
+  "openai/gpt-oss-20b | pick-place-v3": 1.0,
+  "openai/gpt-oss-20b | push-v3": 1.0,
+  "openai/gpt-oss-20b | reach-v3": 1.0,
+  "qwen/qwen3.8-27b | pick-place-v3": 1.0,
+  "qwen/qwen3.8-27b | push-v3": 1.0,
+  "qwen/qwen3.8-27b | reach-v3": 1.0
+ },
+ "replies_that_were_unreadable": [
+  [
+   "allam-2-7b",
+   "reach-v3",
+   0,
+   1.0
+  ],
+  [
+   "allam-2-7b",
+   "reach-v3",
+   6,
+   null
+  ],
+  [
+   "allam-2-7b",
+   "reach-v3",
+   9,
+   null
+  ],
+  [
+   "allam-2-7b",
+   "push-v3",
+   1,
+   1.0
+  ],
+  [
+   "allam-2-7b",
+   "push-v3",
+   8,
+   1.0
+  ],
+  [
+   "allam-2-7b",
+   "push-v3",
+   9,
+   1.0
+  ],
+  [
+   "openai/gpt-oss-20b",
+   "push-v3",
+   3,
+   1.0
+  ],
+  [
+   "openai/gpt-oss-20b",
+   "push-v3",
+   5,
+   1.0
+  ],
+  [
+   "openai/gpt-oss-20b",
+   "push-v3",
+   9,
+   1.0
+  ]
+ ]
+}

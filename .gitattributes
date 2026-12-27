@@ -1,0 +1,6 @@
+* text=auto
+PROTOCOL.md -text
+*.py -text
+*.pdf binary
+*.parquet binary
+PROTOCOL.sha256 -text
